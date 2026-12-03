@@ -12,7 +12,6 @@ Static site (plain HTML + CSS, no build step), published with GitHub Pages from 
 
 ## Still needed from Riley (search index.html for TODO)
 
-- Her email address (contact button href and label)
 - Résumé PDF saved as `assets/Riley-Finck-Resume.pdf`, then uncomment the résumé button
 - About paragraph rewritten in her own voice
 - Optional: outcomes for each role (age groups, group sizes, programs she built), licensure status, what roles she's open to
