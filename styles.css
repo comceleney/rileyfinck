@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 
 body {
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .wrap {
@@ -160,50 +160,164 @@ body {
   padding-inline: clamp(16px, 4vw, 32px);
 }
 
-.hero {
-  gap: clamp(32px, 5vw, 56px);
-  padding-block: clamp(32px, 6vw, 48px) clamp(56px, 8vw, 96px);
+.site-header {
+  padding-block: clamp(16px, 2vw, 24px);
 }
 
-.hero h1,
+.site-header nav {
+  gap: clamp(12px, 2.3vw, 28px);
+}
+
+.site-header nav a,
+.site-footer nav a {
+  min-height: 44px;
+}
+
+.hero {
+  gap: clamp(32px, 5vw, 56px);
+  padding-block:
+    clamp(32px, 6vw, 48px)
+    clamp(56px, 8vw, 96px);
+}
+
+.hero-text {
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.hero h1 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
 .h2 {
+  line-height: 1.12;
   text-wrap: balance;
 }
 
 .lede,
+.about-intro p,
+.focus-card p,
 .role-body p,
-.focus-card p {
-  max-width: 62ch;
+.contact-text p {
   line-height: 1.65;
 }
 
-h1,
-h2,
-h3 {
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+.audience {
+  gap: var(--space-3);
 }
 
-.eyebrow {
-  letter-spacing: 0.12em;
-  line-height: 1.4;
+.audience-link {
+  min-height: 44px;
+  padding:
+    clamp(14px, 2vw, 18px)
+    clamp(16px, 2.2vw, 20px);
+}
+
+.about .wrap,
+.education .wrap {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+.about .wrap {
+  gap: clamp(32px, 4vw, 40px);
+}
+
+.about-intro {
+  gap: clamp(24px, 4vw, 40px);
+}
+
+.cards {
+  gap: clamp(16px, 2vw, 20px);
+}
+
+.focus-card,
+.degree {
+  padding: clamp(24px, 3vw, 32px);
+}
+
+.experience,
+.contact {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.experience {
+  gap: clamp(36px, 4vw, 48px);
+}
+
+.group {
+  gap: var(--space-5);
+}
+
+.role {
+  gap: var(--space-3) clamp(24px, 3.3vw, 40px);
+  padding: clamp(24px, 3vw, 32px);
+}
+
+.role-body {
+  gap: var(--space-2);
+}
+
+.contact-box {
+  gap: clamp(24px, 3vw, 32px);
+  padding:
+    clamp(32px, 5vw, 56px)
+    clamp(24px, 4vw, 48px);
+}
+
+.contact-text {
+  gap: var(--space-3);
+}
+
+.btn-row {
+  gap: var(--space-3);
 }
 
 @media (max-width: 600px) {
-  .wrap { padding-inline: 16px; }
-  .site-header { padding-block: 16px; }
+  .wrap {
+    padding-inline: var(--space-4);
+  }
+
+  .site-header {
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
   .site-header nav {
     width: 100%;
     justify-content: space-between;
-    gap: 8px 16px;
+    gap: var(--space-2) var(--space-4);
   }
-  .hero { gap: 32px; }
-  .hero,
+
+  .hero {
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+
+  .hero h1 {
+    line-height: 1.1;
+  }
+
+  .audience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .experience,
-  .contact { padding-block: 48px; }
+  .contact {
+    padding-block: var(--space-7);
+  }
+
   .about .wrap,
-  .education .wrap { padding-block: 56px; }
+  .education .wrap {
+    padding-block: clamp(40px, 12vw, 56px);
+  }
+
   .role,
   .focus-card,
-  .degree { padding: 24px; }
+  .degree {
+    padding: var(--space-5);
+  }
+
+  .contact-box {
+    padding: var(--space-6) var(--space-5);
+  }
 }
