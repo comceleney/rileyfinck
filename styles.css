@@ -142,6 +142,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
+  --card-padding: clamp(24px, 3vw, 32px);
+  --section-padding: clamp(56px, 8vw, 96px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -232,12 +234,12 @@ body {
 
 .focus-card,
 .degree {
-  padding: clamp(24px, 3vw, 32px);
+  padding: var(--card-padding);
 }
 
 .experience,
 .contact {
-  padding-block: clamp(56px, 8vw, 96px);
+  padding-block: var(--section-padding);
 }
 
 .experience {
@@ -250,7 +252,7 @@ body {
 
 .role {
   gap: var(--space-3) clamp(24px, 3.3vw, 40px);
-  padding: clamp(24px, 3vw, 32px);
+  padding: var(--card-padding);
 }
 
 .role-body {
