@@ -115,3 +115,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   .wrap { padding: 0 20px; }
   .contact-box { padding: 40px 28px; }
 }
+
+/* Links page (/links) */
+.links-body { background: var(--green); color: var(--on-dark); }
+.links-page { max-width: 520px; margin: 0 auto; padding: 56px 20px 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.links-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 58% 44%; border: 3px solid var(--gold); }
+.links-page h1 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.1; margin-top: 8px; }
+.links-tagline { font-size: 16px; color: var(--on-dark-muted); }
+.links-list { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.links-item { display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; min-height: 44px; border-radius: 16px; background: var(--green-2); color: var(--on-dark); text-decoration: none; font-weight: 700; font-size: 17px; }
+.links-item:hover { background: #47683F; color: #fff; }
+.links-item-main { background: var(--gold); color: var(--ink); }
+.links-item-main:hover { background: #F0D3A2; color: var(--ink); }
+.links-sub { font-weight: 400; font-size: 14px; color: var(--on-dark-muted); }
+.links-item-main .links-sub { color: #2B2A1C; }
+.links-body a:focus-visible { outline-color: var(--gold); }
