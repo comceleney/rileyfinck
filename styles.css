@@ -321,3 +321,27 @@ body {
     padding: var(--space-6) var(--space-5);
   }
 }
+
+/* Polish fixes */
+.lede,
+.role-body p,
+.focus-card p {
+  max-width: 62ch;
+}
+
+h3,
+h4 {
+  line-height: 1.15;
+}
+
+/* Centers the photo when the hero stacks; in the side-by-side layout the text column absorbs all free space, so this has no effect there. */
+.hero-photo {
+  margin-inline: auto;
+}
+
+@media (max-width: 360px) {
+  .site-header nav {
+    gap: var(--space-1) var(--space-2);
+    font-size: 14px;
+  }
+}
