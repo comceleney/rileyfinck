@@ -454,3 +454,95 @@ button:focus-visible {
 main:focus {
   outline: none;
 }
+
+/* Final responsive and accessibility values */
+@media (max-width: 600px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+
+  .site-header {
+    align-items: flex-start;
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .hero {
+    gap: 32px;
+    padding-block: 40px 48px;
+  }
+
+  .hero h1 {
+    line-height: 1.1;
+  }
+
+  .audience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about .wrap,
+  .education .wrap {
+    padding-block: 48px;
+  }
+
+  .experience,
+  .contact {
+    padding-block: 48px;
+  }
+
+  .role,
+  .focus-card,
+  .degree {
+    padding: 24px;
+  }
+
+  .contact-box {
+    padding: 32px 24px;
+  }
+
+  .site-footer .wrap {
+    gap: 16px;
+  }
+
+  .site-footer nav {
+    gap: 8px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header nav {
+    gap: 4px 8px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding-inline: 20px;
+  }
+}
+
+/* Consistent focus; dark surfaces use pale rings, light surfaces use ink. */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.about a:focus-visible,
+.links-body a:focus-visible {
+  outline-color: var(--gold);
+}
+
+main:focus {
+  outline: none;
+}
