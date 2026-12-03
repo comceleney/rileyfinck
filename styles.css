@@ -92,14 +92,25 @@ main:focus { outline: none; }
 
 /* About */
 .about { background: var(--green); color: var(--on-dark); }
-.about .wrap { padding-block: clamp(56px, 7vw, 88px); display: flex; flex-direction: column; gap: clamp(32px, 4vw, 40px); }
-.about-intro { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 40px); justify-content: space-between; }
-.about-intro h2 { flex: 1 1 340px; min-width: 0; }
-.about-intro p { flex: 1 1 480px; min-width: 0; font-size: 18px; line-height: 1.65; color: var(--on-dark-muted); }
+.about-wrap { padding-block: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); row-gap: clamp(40px, 5vw, 64px); align-items: start; }
+.about-label, .about-sides { grid-column: 1 / -1; }
+.about-label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+.about-statement { margin-top: calc(-1 * clamp(16px, 3vw, 40px)); max-width: 22ch; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.12; letter-spacing: -0.01em; color: var(--on-dark); text-wrap: balance; }
+.about-statement span { color: var(--gold); }
+.about-facts { margin: calc(-1 * clamp(16px, 3vw, 40px)) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.about-facts > div { padding: 20px 0; border-top: 1px solid rgba(243, 245, 238, 0.22); }
+.about-facts > div:first-child { padding-top: 6px; border-top: 0; }
+.about-facts dt { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 30px); line-height: 1.1; color: var(--on-dark); }
+.about-facts dd { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--on-dark-muted); max-width: 30ch; }
+.about-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+.about-side { background: var(--green-2); border-radius: 24px; padding: var(--card-padding); }
+.about-side h3 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--gold); line-height: 1.4; }
+.about-side ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.about-side li { position: relative; padding: 12px 0 12px 22px; font-size: 16px; line-height: 1.5; color: var(--on-dark); border-top: 1px solid rgba(243, 245, 238, 0.14); }
+.about-side li:first-child { border-top: 0; padding-top: 4px; }
+.about-side li::before { content: ""; position: absolute; left: 0; top: calc(12px + 0.75em - 1px); width: 10px; height: 2px; background: var(--gold); }
+.about-side li:first-child::before { top: calc(4px + 0.75em - 1px); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2vw, 20px); }
-.focus-card { background: var(--green-2); border-radius: 24px; padding: var(--card-padding); display: flex; flex-direction: column; gap: 12px; }
-.focus-card h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; }
-.focus-card p { font-size: 16px; line-height: 1.65; max-width: 62ch; color: var(--on-dark-muted); }
 
 /* Experience */
 .experience { padding-block: var(--section-padding); display: flex; flex-direction: column; gap: clamp(36px, 4vw, 48px); }
@@ -161,6 +172,16 @@ a { text-underline-offset: 0.18em; }
   a, .btn, .audience-link, .links-item { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
 }
 
+/* Tablets: statement full width, facts in a row beneath it */
+@media (max-width: 900px) {
+  .about-wrap { grid-template-columns: minmax(0, 1fr); }
+  .about-statement { max-width: 26ch; }
+  .about-facts { margin-top: 0; }
+  .about-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-facts > div, .about-facts > div:first-child { padding: 20px 20px 0 0; border-top: 1px solid rgba(243, 245, 238, 0.22); }
+  .about-facts > div + div { padding-left: 20px; border-left: 1px solid rgba(243, 245, 238, 0.22); }
+}
+
 /* Phones */
 @media (max-width: 600px) {
   .wrap { padding-inline: 16px; }
@@ -169,8 +190,12 @@ a { text-underline-offset: 0.18em; }
   .hero { gap: 32px; padding-block: 40px 48px; }
   .hero h1 { line-height: 1.1; }
   .audience, .cards { grid-template-columns: minmax(0, 1fr); }
-  .about .wrap, .education .wrap, .experience, .contact { padding-block: 48px; }
-  .role, .focus-card, .degree { padding: 24px; }
+  .education .wrap, .experience, .contact { padding-block: 48px; }
+  .about-wrap { padding-block: 56px; gap: 36px; }
+  .about-facts { grid-template-columns: minmax(0, 1fr); }
+  .about-facts > div, .about-facts > div:first-child { padding: 18px 0; border-left: 0; border-top: 1px solid rgba(243, 245, 238, 0.22); }
+  .about-sides { grid-template-columns: minmax(0, 1fr); }
+  .role, .degree, .about-side { padding: 24px; }
   .contact-box { padding: 32px 24px; }
   .site-footer nav { gap: 8px 16px; }
 }
@@ -187,10 +212,11 @@ a { text-underline-offset: 0.18em; }
   .skip-link, .site-header nav, .audience, .site-footer nav { display: none !important; }
   .hero { padding-block: 0 24px; }
   .hero-photo { max-width: 200px; }
-  .role, .degree, .focus-card, .contact-box, .audience-link { background: #fff !important; border: 1px solid #bbb; break-inside: avoid; }
-  .about-intro p, .focus-card p, .role-body p, .role-org, .degree p, .contact-text p, .lede, .links-tagline, .links-sub { color: #000 !important; }
-  .eyebrow, .role-dates, .degree-abbr { color: #000 !important; }
+  .role, .degree, .about-side, .contact-box, .audience-link { background: #fff !important; border: 1px solid #bbb; break-inside: avoid; }
+  .about-statement, .about-statement span, .about-facts dt, .about-facts dd, .about-side li, .role-body p, .role-org, .degree p, .contact-text p, .lede, .links-tagline, .links-sub { color: #000 !important; }
+  .eyebrow, .about-label, .about-side h3, .role-dates, .degree-abbr { color: #000 !important; }
+  .about-side li::before { background: #000; }
   a { color: #000 !important; }
-  .about .wrap, .education .wrap, .experience, .contact { padding-block: 24px; }
+  .about-wrap, .education .wrap, .experience, .contact { padding-block: 24px; }
   h1, h2, h3, h4, .eyebrow { break-after: avoid; }
 }
