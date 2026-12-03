@@ -19,6 +19,8 @@
   --on-dark-muted: #D6DFCF;
   --serif: "Fraunces", Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
+  --loyola-maroon: #5A0722;
+  --loyola-gold: #EAAA00;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -111,6 +113,9 @@ main:focus { outline: none; }
 .about-side li::before { content: ""; position: absolute; left: 0; top: calc(12px + 0.75em - 1px); width: 10px; height: 2px; background: var(--gold); }
 .about-side li:first-child::before { top: calc(4px + 0.75em - 1px); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(16px, 2vw, 20px); }
+
+/* Loyola mentions in the school's colors (maroon #5A0722, gold #EAAA00) */
+.loyola { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--loyola-maroon); color: var(--loyola-gold); font-weight: 700; font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
 
 /* Experience */
 .experience { padding-block: var(--section-padding); display: flex; flex-direction: column; gap: clamp(36px, 4vw, 48px); }
@@ -217,6 +222,7 @@ a { text-underline-offset: 0.18em; }
   .eyebrow, .about-label, .about-side h3, .role-dates, .degree-abbr { color: #000 !important; }
   .about-side li::before { background: #000; }
   a { color: #000 !important; }
+  .loyola { background: none !important; color: #000 !important; padding: 0; }
   .about-wrap, .education .wrap, .experience, .contact { padding-block: 24px; }
   h1, h2, h3, h4, .eyebrow { break-after: avoid; }
 }
