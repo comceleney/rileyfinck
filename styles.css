@@ -130,3 +130,80 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .links-sub { font-weight: 400; font-size: 14px; color: var(--on-dark-muted); }
 .links-item-main .links-sub { color: #2B2A1C; }
 .links-body a:focus-visible { outline-color: var(--gold); }
+
+/* Spacing and rhythm pass */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.hero {
+  gap: clamp(32px, 5vw, 56px);
+  padding-block: clamp(32px, 6vw, 48px) clamp(56px, 8vw, 96px);
+}
+
+.hero h1,
+.h2 {
+  text-wrap: balance;
+}
+
+.lede,
+.role-body p,
+.focus-card p {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+.eyebrow {
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .wrap { padding-inline: 16px; }
+  .site-header { padding-block: 16px; }
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .hero { gap: 32px; }
+  .hero,
+  .experience,
+  .contact { padding-block: 48px; }
+  .about .wrap,
+  .education .wrap { padding-block: 56px; }
+  .role,
+  .focus-card,
+  .degree { padding: 24px; }
+}
