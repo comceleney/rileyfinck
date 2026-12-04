@@ -14,6 +14,8 @@ Static site (plain HTML + CSS, no build step), published with GitHub Pages from 
 
 - Optional: outcomes for each role (age groups, group sizes, programs she built), licensure status, what roles she's open to
 
+- `assets/palma-map.svg`: Mallorca map in the au pair entry, drawn from Natural Earth coastline data (public domain) via world-atlas; `assets/palma-map.build.mjs` regenerates it
+
 ## Editing
 
 Edit, commit, push to `main`. Pages redeploys in a minute or two. If the site ever moves to a custom domain, update the canonical, og:url, og:image and JSON-LD URLs in `index.html` and the `/rileyfinck/` paths in `404.html`.
