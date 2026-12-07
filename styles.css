@@ -138,6 +138,8 @@ main:focus { outline: none; }
 .role { background: #fff; border-radius: 24px; padding: var(--card-padding); display: flex; flex-wrap: wrap; gap: var(--space-3) clamp(24px, 3.3vw, 40px); }
 .role-meta { flex: 0 1 240px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .role-dates { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--mist); font-size: 14px; font-weight: 700; color: var(--teal); }
+.role-dates-current { display: inline-flex; align-items: center; gap: 7px; background: #DFF1E4; color: #1E6B3A; }
+.current-dot { width: 8px; height: 8px; border-radius: 50%; background: #2E9D5B; box-shadow: 0 0 0 3px rgba(46, 157, 91, 0.22); }
 .role-kind { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--label); }
 .role-org { font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
 .role-place { font-size: 15px; font-weight: 500; color: var(--label); }
