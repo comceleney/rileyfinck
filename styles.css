@@ -130,7 +130,6 @@ main:focus { outline: none; }
 .loyola { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--loyola-maroon); color: var(--loyola-gold); font-weight: 700; font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
 /* Naperville North High School in its colors (blue and orange) */
 .nnhs { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--nnhs-blue); color: var(--nnhs-orange); font-weight: 700; font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
-.degree-nnhs { border-top: 5px solid var(--nnhs-orange); }
 .degree-nnhs .degree-abbr { color: var(--nnhs-blue); }
 
 /* Experience */
