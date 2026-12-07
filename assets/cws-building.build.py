@@ -4,13 +4,13 @@ W,H=360,240
 G=206           # ground line
 TOP=78          # main cornice
 FL=[TOP,110,142,174,G-10]  # floor lines: 4 stories above a stone base
-ink="#2F4A2B"; brick="#E4CFAE"; brick2="#D3B68C"; stone="#EFE6D3"; glass="#C9D3BC"; sky="#E3EEF0"
+ink="#1F4E5F"; brick="#E4CFAE"; brick2="#D3B68C"; stone="#EFE6D3"; glass="#DCE8EA"; sky="#E3EEF0"
 o=[]
 o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="cws-title">')
 o.append('<title id="cws-title">Line illustration of the Chicago Waldorf School building: a four-story Prairie School brick building with two towers framing a central entrance</title>')
 o.append(f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath><pattern id="b" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="6" height="8" fill="'+brick+'"/><rect y="4" width="6" height="4" fill="'+brick2+'" opacity=".55"/></pattern></defs><g clip-path="url(#c)">')
 o.append(f'<rect width="{W}" height="{H}" rx="18" fill="{sky}"/>')
-o.append(f'<rect x="0" y="{G}" width="{W}" height="{H-G}" fill="#C9D3BC"/><path d="M0 {G}H{W}" stroke="{ink}" stroke-width="1.2"/>')
+o.append(f'<rect x="0" y="{G}" width="{W}" height="{H-G}" fill="#DCE8EA"/><path d="M0 {G}H{W}" stroke="{ink}" stroke-width="1.2"/>')
 X0,X1=34,326        # main block
 T1,T2=118,214       # tower left x (towers 28 wide)
 TW=28; TT=46
