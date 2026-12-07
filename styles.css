@@ -195,7 +195,49 @@ a { text-underline-offset: 0.18em; }
 .role-dates { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: no-preference) {
-  a, .btn, .audience-link, .links-item { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+  a, .btn, .audience-link, .links-item { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 200ms ease, box-shadow 200ms ease; }
+
+  /* Buttons lift a touch and press down on click */
+  .btn:hover, .links-item:hover { transform: translateY(-2px); }
+  .btn:active, .links-item:active { transform: translateY(0); }
+
+  /* Audience links: lift, soft shadow, arrow slides */
+  .audience-link:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(22, 48, 58, 0.35); }
+  .arrow { display: inline-block; transition: transform 200ms ease; }
+  .audience-link:hover .arrow { transform: translateX(4px); }
+
+  /* Header nav: underline grows from the left */
+  .site-header nav a { position: relative; }
+  .site-header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 220ms ease; }
+  .site-header nav a:hover::after { transform: scaleX(1); }
+
+  /* Cards: gentle lift on hover */
+  .role, .degree, .about-side { transition: transform 220ms ease, box-shadow 220ms ease, opacity 600ms ease; }
+  .role:hover, .degree:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(22, 48, 58, 0.4); }
+  .about-side:hover { transform: translateY(-3px); }
+
+  /* About lists: the dash stretches toward the item you point at */
+  .about-side li::before { transition: width 200ms ease; }
+  .about-side li:hover::before { width: 16px; }
+
+  /* Hero photo: slow zoom */
+  .hero-photo img { transition: transform 900ms cubic-bezier(.2, .7, .2, 1); }
+  .hero-photo:hover img { transform: scale(1.04); }
+
+  /* Illustrations: slight lift */
+  .role-map img { transition: transform 300ms ease; }
+  .role:hover .role-map img { transform: scale(1.015); }
+
+  /* Current role: the dot breathes */
+  .current-dot { animation: current-pulse 2.4s ease-in-out infinite; }
+  @keyframes current-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(46, 157, 91, 0.22); }
+    50% { box-shadow: 0 0 0 6px rgba(46, 157, 91, 0); }
+  }
+
+  /* Scroll reveal: only applied by script, so content shows without JS */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms ease, transform 600ms cubic-bezier(.2, .7, .2, 1); }
+  .reveal.is-in { opacity: 1; transform: none; }
 }
 
 /* Tablets: statement full width, facts in a row beneath it */
@@ -249,4 +291,5 @@ a { text-underline-offset: 0.18em; }
   .degree-nnhs .degree-abbr { color: #000 !important; }
   .about-wrap, .education .wrap, .experience, .contact { padding-block: 24px; }
   h1, h2, h3, h4, .eyebrow { break-after: avoid; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
