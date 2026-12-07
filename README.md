@@ -16,6 +16,8 @@ Static site (plain HTML + CSS, no build step), published with GitHub Pages from 
 
 - `assets/palma-map.svg`: Mallorca map in the au pair entry, drawn from Natural Earth coastline data (public domain) via world-atlas; `assets/palma-map.build.mjs` regenerates it
 
+- `assets/cws-building.svg`: illustration of the Chicago Waldorf School building in the Waldorf entry, drawn from the City of Chicago landmark report's description; `assets/cws-building.build.py` regenerates it
+
 ## Editing
 
 Edit, commit, push to `main`. Pages redeploys in a minute or two. If the site ever moves to a custom domain, update the canonical, og:url, og:image and JSON-LD URLs in `index.html` and the `/rileyfinck/` paths in `404.html`.

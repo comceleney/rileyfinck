@@ -139,6 +139,7 @@ main:focus { outline: none; }
 .role-body p { font-size: 16px; line-height: 1.65; max-width: 62ch; color: var(--muted); }
 .role-map { margin: 8px 0 0; width: 100%; max-width: 360px; }
 .role-map img { display: block; width: 100%; height: auto; }
+.role-map figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* Education */
 .education { background: var(--ground-2); }
