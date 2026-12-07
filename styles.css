@@ -139,11 +139,6 @@ main:focus { outline: none; }
 .role-body p { font-size: 16px; line-height: 1.65; max-width: 62ch; color: var(--muted); }
 .role-map { margin: 8px 0 0; width: 100%; max-width: 360px; }
 .role-map img { display: block; width: 100%; height: auto; }
-.role-map figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.place-map { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 4vw, 48px); }
-.place-map img { flex: 1 1 340px; min-width: 0; max-width: 520px; height: auto; display: block; }
-.place-map figcaption { flex: 1 1 280px; min-width: 0; max-width: 46ch; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.65; color: var(--muted); }
-.place-map-title { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; color: var(--ink); }
 
 /* Education */
 .education { background: var(--ground-2); }
@@ -235,7 +230,6 @@ a { text-underline-offset: 0.18em; }
   .hero { padding-block: 0 24px; }
   .hero-photo { max-width: 200px; }
   .role-map { max-width: 240px; }
-  .place-map img { max-width: 280px; }
   .role, .degree, .about-side, .contact-box, .audience-link { background: #fff !important; border: 1px solid #bbb; break-inside: avoid; }
   .about-statement, .about-statement span, .about-facts dt, .about-facts dd, .about-side li, .role-body p, .role-org, .degree p, .contact-text p, .lede, .links-tagline, .links-sub { color: #000 !important; }
   .eyebrow, .about-label, .about-side h3, .role-dates, .degree-abbr { color: #000 !important; }
