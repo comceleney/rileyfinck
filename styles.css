@@ -31,6 +31,8 @@
   --sans: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --loyola-maroon: #5A0722;
   --loyola-gold: #EAAA00;
+  --nnhs-blue: #13294B;
+  --nnhs-orange: #F28C28;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -126,6 +128,8 @@ main:focus { outline: none; }
 
 /* Loyola mentions in the school's colors (maroon #5A0722, gold #EAAA00) */
 .loyola { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--loyola-maroon); color: var(--loyola-gold); font-weight: 700; font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
+/* Naperville North High School in its colors (blue and orange) */
+.nnhs { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--nnhs-blue); color: var(--nnhs-orange); font-weight: 700; font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
 
 /* Experience */
 .experience { padding-block: var(--section-padding); display: flex; flex-direction: column; gap: clamp(36px, 4vw, 48px); }
@@ -133,10 +137,11 @@ main:focus { outline: none; }
 .role { background: #fff; border-radius: 24px; padding: var(--card-padding); display: flex; flex-wrap: wrap; gap: var(--space-3) clamp(24px, 3.3vw, 40px); }
 .role-meta { flex: 0 1 240px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .role-dates { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--ground-2); font-size: 14px; font-weight: 700; color: var(--green); }
+.role-kind { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--label); }
 .role-org { font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
 .role-place { font-size: 15px; font-weight: 500; color: var(--label); }
 .role-body { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.role-body h4 { font-family: var(--serif); font-weight: 600; font-size: 24px; }
+.role-body h3 { font-family: var(--serif); font-weight: 600; font-size: 24px; }
 .role-body p { font-size: 16px; line-height: 1.65; max-width: 62ch; color: var(--muted); }
 .role-map { margin: 8px 0 0; width: 100%; max-width: 360px; }
 .role-map img { display: block; width: 100%; height: auto; }
@@ -237,7 +242,7 @@ a { text-underline-offset: 0.18em; }
   .eyebrow, .about-label, .about-side h3, .role-dates, .role-place, .degree-abbr { color: #000 !important; }
   .about-side li::before { background: #000; }
   a { color: #000 !important; }
-  .loyola { background: none !important; color: #000 !important; padding: 0; }
+  .loyola, .nnhs { background: none !important; color: #000 !important; padding: 0; }
   .about-wrap, .education .wrap, .experience, .contact { padding-block: 24px; }
   h1, h2, h3, h4, .eyebrow { break-after: avoid; }
 }
