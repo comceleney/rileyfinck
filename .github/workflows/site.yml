@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Update hashes
         run: python3 scripts/bust-cache.py
       - name: Commit if anything changed
@@ -39,12 +39,12 @@ jobs:
     if: ${{ !cancelled() && needs.cache-bust.result != 'failure' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # On main, check the branch head so a hash commit from the job above is included.
           ref: ${{ github.event_name == 'push' && github.ref || '' }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
