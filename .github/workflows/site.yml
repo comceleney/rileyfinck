@@ -1,0 +1,84 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # On pushes to main, refresh the ?v= cache-busting hashes and commit them
+  # if any were stale. (The pre-commit hook does this locally; this catches
+  # edits made in the GitHub web editor or without the hook.)
+  cache-bust:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update hashes
+        run: python3 scripts/bust-cache.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "Hashes already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update cache-busting hashes"
+          git push
+
+  checks:
+    needs: cache-bust
+    if: ${{ !cancelled() && needs.cache-bust.result != 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # On main, check the branch head so a hash commit from the job above is included.
+          ref: ${{ github.event_name == 'push' && github.ref || '' }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache-busting hashes are current
+        run: npm run check:hashes
+
+      - name: Dark illustrations match their light originals
+        run: |
+          python3 scripts/make-dark-svgs.py
+          git diff --exit-code -- assets/ || { echo "Run scripts/make-dark-svgs.py and commit the result."; exit 1; }
+
+      - name: Valid HTML
+        run: npm run check:html
+
+      - name: Start local server
+        run: |
+          node scripts/ci/serve.mjs 8080 &
+          for i in $(seq 1 20); do curl -fsS -o /dev/null http://localhost:8080/rileyfinck/ && exit 0; sleep 0.5; done
+          echo "Server did not start" && exit 1
+
+      - name: No broken links
+        run: npm run check:links
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility (axe, light and dark) and layout
+        run: npm run check:a11y
+
+      - name: Stop local server
+        run: pkill -f scripts/ci/serve.mjs || true
+
+      - name: Lighthouse
+        run: npm run check:lighthouse

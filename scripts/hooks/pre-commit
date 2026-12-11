@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refresh ?v= cache-busting hashes before each commit and stage the HTML
+# files the script touched.
+# Enable once per clone:  git config core.hooksPath scripts/hooks
+out=$(python3 scripts/bust-cache.py) || exit 1
+printf '%s\n' "$out" | sed -n 's/^updated: \([^:]*\):.*/\1/p' | sort -u | xargs -r git add --
